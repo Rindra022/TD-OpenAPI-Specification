@@ -1,0 +1,120 @@
+openapi: 3.1.0
+info:
+  title: Tâche
+  description: API de gestion de Tâches
+  version: 1.0.0
+servers:
+  - url: 'https://localhost:3000'
+paths:
+  /tasks:
+    get:
+      responses:
+        200:
+          description: Liste de Tâches
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTask'
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ListTask'
+      responses:
+        201:
+          description: nouvelle liste crée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTask'
+    delete:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: integer
+      responses:
+        200:
+          description: Liste des tâches supprimées
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTask'
+
+
+  /tasks/{id}:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        200:
+          description: Tâche reçu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        404:
+          description: Tâche non trouvé
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Task not found"
+    delete:
+      summary: suppresion d'une tâche par son id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: L'ID de l'utilisateur à supprimer
+      responses:
+        200:
+          description: Tâche supprimer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+
+
+components:
+  schemas:
+    Task:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        completed:
+          type: boolean
+      required:
+        - id
+        - title
+        - completed
+    ListTask:
+      type: array
+      items:
+        $ref: '#/components/schemas/Task'
+
+
+
+
+
+
+
+
+
+
+
