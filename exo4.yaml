@@ -1,0 +1,67 @@
+openapi: 3.1.0
+info:
+  title: Recherche de produits
+  description: Recherche de produits
+  version: 1.0.0
+servers:
+  - url: 'https://localhost:3000'
+paths:
+  /products:
+    get:
+      parameters:
+        - $ref: '#/components/parameters/LimitParameter'
+        - $ref: '#/components/parameters/qParameter'
+      responses:
+        200:
+          description: Liste de Produit
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        name:
+          type: string
+        expiration_datetime:
+          type: string
+          format: date-time
+        price:
+          type: number
+          format: float
+      examples:
+        multiple:
+          value:
+            - name: Collier
+              expiration_datetime: 2025-08-20T10:05:08
+              price: 57.44
+            - name: Chaussure
+              expiration_datetime: 2025-12-20T10:05:20
+              price: 90.55
+        empty:
+          value: []
+  parameters:
+    LimitParameter:
+      name: limit
+      in: query
+      required: false
+      description: nombre maximum d'element
+      schema:
+        type: integer
+        format: int32
+        example: 12
+    qParameter:
+      name: q
+      in: query
+      required: false
+      description: terme de recherche
+      schema:
+        type: string
+        example: balle
+
+
